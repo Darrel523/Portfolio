@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan For Loop</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+            background: linear-gradient(black,white,black);
+            background-repeat: no-repeat;
+            height: 100vh;
+            overflow: hidden;
+        }
+    
+        .bungkus{
+            width: 400px;
+            margin: auto;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(gray);
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            border: 2px solid black;
+            animation: border-glow 1ms infinite;
+            padding-bottom: 20px;
+        }
+        input[type="number"]{
+            width: 80%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 2px solid #3a3737;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: 1s all ease-in-out;
+        }
+
+        input:hover{
+            animation: border-glow 2s infinite;
+        }
+        button{
+            margin-top: 20px;
+            padding: 8px 16px;
+            border: none;
+            background-color: black;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        #output{
+            margin-top: 20px;
+            text-align: left;
+            gap: 5px;
+        }
+
+        #output{
+            animation: pulse-glow 2s infinite;
+            display: block;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cover{
+            overflow-y: scroll;
+            max-height: 25vh;
+            display: grid;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cover::-webkit-scrollbar{
+            display: none;
+        }
+
+        h3{
+            font-weight: bold;
+            color: white
+        }
+        @keyframes border-glow {
+            0%, 100% {
+                box-shadow: 0px 0px 7.5px 7.5px white;
+            }
+            50% {
+                box-shadow: 0px 0px 10px 10px white;
+            }
+        }
+        @media(max-width:667px){
+            body{
+                height: 89vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bungkus">
+        <h2>For Loop</h2>
+        <input type="number" name="" id="numberInput" placeholder="Masukan angka">
+        <button onclick="tampilkanAngka()">TAMPILKAN</button>
+
+        <h3>HASIL</h3>
+        <div class="cover">
+            <div id="output"></div>
+        </div>
+    </div>
+
+    <script>
+        function tampilkanAngka(){
+            let angka = document.getElementById("numberInput").value
+            let output = document.getElementById("output")
+
+            output.innerHTML = ""
+            
+            output.innerHTML += "<strong>Angka 1 sampai " + angka + ":</strong><br>"
+            for(let i = 1; i <= angka; i++){
+                output.innerHTML += i + " "
+            }
+
+            output.innerHTML += "<br><strong>Angka Genap:</strong><br>"
+            for(let i = 1; i <= angka; i++){
+                if(i % 2 === 0){
+                    output.innerHTML += i + " "
+                }
+            }
+
+            output.innerHTML += "<br><strong>Angka Ganjil:</strong><br>"
+            for(let i = 1; i <= angka; i++){
+                if(i % 2 === 1){
+                    output.innerHTML += i + " "
+                }
+            }
+
+            output.innerHTML += "<br><strong>Angka Kelipatan 3:</strong><br>"
+            for(let i = 1; i <= angka; i++){
+                if(i % 3 === 0){
+                    output.innerHTML += i + " "
+                }
+            }
+        }
+    </script>
+</body>
+</html>

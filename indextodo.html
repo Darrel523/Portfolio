@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <style>*{
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(black,gray,black);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+}
+
+h1 {
+  margin: 0 0 20px;
+}
+
+form {
+  background-color: black;
+  padding: 20px;
+  border-radius: 5px;
+  width: 300px;
+  animation: border-glow 1ms infinite;
+}
+
+.input {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  outline: none;
+  border-radius: 3px;
+}
+
+.todos {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.todos li {
+  background-color: gray;
+  padding: 10px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.todos li.completed {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.todos li:hover{
+    background-color: #333;
+    text-decoration: line-through;
+}
+
+small {
+  margin-top: 20px;
+  color: #bdc3c7;
+}
+@keyframes border-glow {
+            0%, 100% {
+                box-shadow: 0px 0px 7.5px 7.5px white;
+            }
+            50% {
+                box-shadow: 0px 0px 10px 10px white;
+            }
+        }
+</style>
+    <title>Todo List</title>
+  </head>
+  <body>
+    <h1>todos</h1>
+    <form id="form">
+      <input
+        type="text"
+        class="input"
+        id="input"
+        placeholder="Enter your todo"
+        autocomplete="off"
+      />
+      <ul class="todos" id="todos"></ul>
+    </form>
+    <small>Left click to toggle completed. <br> Right click to delete todo</small>
+    <script>const form = document.getElementById('form');
+const input = document.getElementById('input');
+const todosUL = document.getElementById('todos');
+
+const todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+if (todos.length > 0) {
+  todos.forEach(todo => addTodo(todo));
+}
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  addTodo();
+});
+
+function addTodo(todo) {
+  let todoText = input.value;
+
+  if (todo) {
+    todoText = todo.text;
+  }
+
+  if (todoText) {
+    const todoEl = document.createElement('li');
+
+    if (todo && todo.completed) {
+      todoEl.classList.add('completed');
+    }
+
+    todoEl.innerText = todoText;
+
+    todoEl.addEventListener('click', () => {
+      todoEl.classList.toggle('completed');
+      updateLS();
+    });
+
+    todoEl.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      todoEl.remove();
+      updateLS();
+    });
+
+    todosUL.appendChild(todoEl);
+    input.value = '';
+
+    updateLS();
+  }
+}
+
+function updateLS()   {
+  const todosEl = document.querySelectorAll('li');
+  const todos = [];
+
+  todosEl.forEach(todoEl => {
+    todos.push({
+      text: todoEl.innerText,
+      completed: todoEl.classList.contains('completed')
+    });
+  });
+
+  localStorage.setItem('todos', JSON.stringify(todos))};</script>
+  </body>
+</html>

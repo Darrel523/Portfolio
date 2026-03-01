@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>19 Agustus 2025</title>
+    <style>
+         *{
+            font-family: 'Times New Roman', Times, serif;
+            margin: 20px;
+        }
+        
+        body {
+            display: flex;
+            margin: 10px;
+            align-items: center;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(black);
+        }
+
+        .container {
+            justify-content: center;
+            align-items: center;
+            width: 50%;
+            border-radius: 10px;
+            height: 480px;
+            background: gray;
+            border-radius: 10px;
+            border: 2px solid ;
+            animation: border-glow 1ms infinite;
+        }
+        
+        input {
+            color: aliceblue;
+            border-radius: 2px;
+            border: none;
+            padding: 10px;
+            margin-left: 35%;
+            background-color: black;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        p {
+            font-size: 14pt;
+        }
+
+        h1{
+            margin-left: 32%;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 15px;
+            padding-right: 50px;
+            padding-left: 50px;
+            border-radius: 10px;
+            background-color: rgba(243, 235, 235, 0);
+            border: none;
+            margin-left: 38%;
+            background-color: black;
+            color: white;
+            cursor: pointer;
+        }
+        p{
+            margin-left: 4%;
+        }
+        
+        span{
+            padding-top: 20px;
+            font-size: 25pt;
+        }
+
+        p{
+            display: grid;
+            text-align: center;
+        }
+
+        p{
+            font-size: 13pt;
+            font-weight: bold;
+        }
+
+        @keyframes border-glow {
+            0%, 100% {
+                box-shadow: 0px 0px 7.5px 7.5px white;
+            }
+            50% {
+                box-shadow: 0px 0px 10px 10px white;
+            }
+        }
+        @media (max-width: 667px) {
+            .container {
+                width: 90%;
+            }
+            input {
+                margin-left: 17%;
+            }
+            h1 {
+                margin-left: 15%;
+                font-size: 25px;
+            }
+            button {
+                margin-left: 23%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tebak Angka 1-10</h1>
+        <input type="number" id="angka"><br><br>
+        <button id="tebak" onclick="tebak()">TEBAK</button><br>
+        <p>TEBAKAN ANDA : <br><span id="hasil"></span></p>
+    </div>
+    <script>
+        var lives=3;
+        let komputer = Math.floor(Math.random()*10)+1;
+        function tebak(){
+            let angka = parseFloat(document.getElementById('angka').value);
+            lives -=1
+            if (lives === 0 || lives < 0) {
+                document.getElementById('hasil').innerHTML = `Anda telah salah 3x tombol telah di nonaktfikan`
+                document.getElementById('tebak').disabled = true;
+            }
+            else if(komputer === angka){
+                document.getElementById('hasil').innerHTML = `kamu berhasil menebak angkanya : ${komputer}`
+                document.getElementById('tebak').disabled = true;
+            }
+            else if(komputer < angka){
+                document.getElementById('hasil').innerHTML = `angka terlalu besar`
+            }
+            else{
+                document.getElementById('hasil').innerHTML = `angka terlalu kecil`
+            }
+        }
+    </script>
+</body>
+</html>

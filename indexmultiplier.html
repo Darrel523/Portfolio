@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplier</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(black,white,black);
+        }
+        .bks{
+            width: 30%;
+            height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background-color: gray;
+            border-radius: 10px;
+            animation: border-glow 1ms infinite;
+        }
+        @keyframes border-glow {
+            0%, 100% {
+                box-shadow: 0px 0px 7.5px 7.5px white;
+            }
+            50% {
+                box-shadow: 0px 0px 10px 10px white;
+            }
+        }
+        @media (max-width: 768px) {
+            .bks {
+                width: 80%;
+                height: auto;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bks">
+            <h1>Multplier Program</h1>
+        <span>Masukan angka</span><br>
+        <input type="number" id="angka"><br><br>
+        <button onclick="hitung()">Hitung</button><br>
+        <p>hasil : <br><span id="hasil"></span></p>
+    </div>
+
+    <script>
+        function hitung(){
+            let angka = parseFloat(document.getElementById('angka').value);
+            let result = '';
+            for(let i = 1; i <= 10; i++){
+                result += `${i} x ${angka} = ${i*angka}<br>`
+            }
+            document.getElementById('hasil').innerHTML = result;
+        }
+    </script>
+</body>
+</html>

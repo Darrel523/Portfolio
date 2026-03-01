@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .utama{
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(black, rgb(4, 121, 0));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+        .kotak1{
+            width: 25%;
+            height: 100vh;
+            background: linear-gradient(black, rgb(4, 121, 0));
+        }
+        .home{
+            width: 100%;
+            height: 15vh;
+            margin-top: 10px;
+            color: white;
+            margin-left: 35px;
+        }
+        .playlist{
+            width: 100%;
+            height: 5vh;
+            font-size: 10px;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .lagu{
+            width: 100%;
+            height: 15vh;
+            color: white;
+            text-align: center;
+        }
+        .newplaylist{
+            width: 100%;
+            height: 15vh;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: end;
+        }
+        .kotak-kecik{
+            width: 100%;
+            height: 20vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .bks-kotak-kecik{
+            width: 70%;
+            height: 17vh;
+            background-color: rgb(4, 121, 0);
+            border-radius: 10px;
+        }
+        .welcome{
+            width: 100%;
+            height: 7vh;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .bulat{
+            width: 100%;
+            height: 15vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .bks-bulat{
+            width: 20%;
+            height: 10vh;
+            background-color: rgb(4, 121, 0);
+            border-radius: 50%;
+        }
+        .kotak2{
+            width: 50%;
+            height: 100vh;
+            font-size: 20px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+        .kotak2 h2{
+            font-size: 55px;
+            color: white;
+            margin-top: 20px;
+        }
+        .box{
+            width: 30%;
+            height: 20vh;
+            background-color: rgb(4, 121, 0);
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        .kotak2 audio{
+            margin-top: 10px;
+        }
+        .kotak2 table{
+            width: 95%;
+            border: 2px solid;
+            gap: 10px;
+            color: white;
+            font-size: 17px;
+            border-collapse: collapse;
+        }
+        .kotak2 button{
+            width: 30%;
+            border-radius: 10px;
+        }
+        .kotak2 tr,th,td{
+            text-align: center;
+            border: 1px solid white;
+            padding: 2px;
+            text-align: left;
+        }
+        .kotak2 tr:hover{
+            background-color: rgb(4, 121, 0);
+        }
+        .lirik{
+            width: 20%;
+            height: 100vh;
+            background: linear-gradient(black, rgb(4, 121, 0));
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .bks-lirik{
+            width: 90%;
+            height: 90vh;
+            overflow-y: scroll;
+        }
+        .bks-lirik::-webkit-scrollbar{
+            display: none;
+        }
+        .kotak2 button:hover{
+            background-color: rgb(0, 242, 255);
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .utama {
+                flex-direction: column;
+                height: auto;
+            }
+            .kotak1, .kotak2, .lirik {
+                width: 100%;
+                height: auto;
+            }
+            .kotak2 table {
+                font-size: 14px;
+            }
+            .lirik h1{
+                margin-top: 20px;
+            }
+            .bks-lirik{
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="utama">
+        <div class="kotak1">
+            <div class="home">
+                <h2>🏠 Home</h2>
+                <h2>🔍 Browse</h2>
+                <h2>📟 Radio</h2>
+            </div>
+            <hr>
+            <div class="playlist">
+                <h1>Playlist</h1>
+            </div>
+            <div class="lagu">
+                <p>anugrah terindah - Andmesh</p>
+                <p>belum siap Kehilanganmu - stevan pasaribu</p>
+                <p>blue - yung kai</p>
+                <p>bukti - virgoun</p>
+                <p>lantas - juicy luicy</p>
+            </div>
+            <div class="newplaylist">
+                <h2>New Playlist +</h2>
+            </div>
+            <div class="kotak-kecik">
+                <div class="bks-kotak-kecik">
+
+                </div>
+            </div>
+            <div class="welcome">
+                <h1>Welcome Darrel</h1>
+            </div>
+            <div class="bulat">
+                <div class="bks-bulat">
+
+                </div>
+            </div>
+            <hr>
+        </div>
+        <div class="kotak2">
+            <h2>Spotify Playlist</h2>
+            <div class="box">
+                
+            </div>
+            <audio src="" id="audioPlayer" controls></audio>
+            <div class="controls">
+                <h3 id="NoLagu"></h3>
+                <button onclick="prevSong()">Previous Song</button>
+                <button onclick="pauseSong()">Play/Pause</button>
+                <button onclick="stopSong()">Stop Song</button>
+                <button onclick="nextSong()">Next Song</button>
+                <button onclick="repeatSong()" id="repeat">Repeat: Off</button><br>
+                <br>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Title</th>
+                        <th>Artist</th>
+                        <th>Album</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr onclick="pilihLagu(1)">
+                        <td>1</td>
+                        <td>anugrah terindah</td>
+                        <td>Andmesh</td>
+                        <td>anugrah terindah</td>
+                        <td>04:42</td>
+                    </tr>
+                    <tr onclick="pilihLagu(2)">
+                        <td>2</td>
+                        <td>belum siap Kehilanganmu</td>
+                        <td>stevan pasaribu</td>
+                        <td>belum siap Kehilanganmu</td>
+                        <td>04:48</td>
+                    </tr>
+                    <tr onclick="pilihLagu(3)">
+                        <td>3</td>
+                        <td>blue</td>
+                        <td>yung kai</td>
+                        <td>blue</td>
+                        <td>03:41</td>
+                    </tr>
+                    <tr onclick="pilihLagu(4)">
+                        <td>4</td>
+                        <td>bukti</td>
+                        <td>virgoun</td>
+                        <td>bukti</td>
+                        <td>05:05</td>
+                    </tr>
+                    <tr onclick="pilihLagu(5)">
+                        <td>5</td>
+                        <td>lantas</td>
+                        <td>juicy luicy</td>
+                        <td>lantas</td>
+                        <td>03:54</td>
+                    </tr>
+                    <tr onclick="pilihLagu(6)">
+                        <td>6</td>
+                        <td>mejikuhibiniu</td>
+                        <td>tenxi</td>
+                        <td>mejikuhibiniu</td>
+                        <td>03:30</td>
+                    </tr>
+                    <tr onclick="pilihLagu(7)">
+                        <td>7</td>
+                        <td>penjaga hati</td>
+                        <td>nadhif basalamah</td>
+                        <td>panjaga hati</td>
+                        <td>04:57</td>
+                    </tr>
+                    <tr onclick="pilihLagu(8)">
+                        <td>8</td>
+                        <td >pura-pura lupa</td>
+                        <td>mahem</td>
+                        <td>pura-pura lupa</td>
+                        <td>04:48</td>
+                    </tr>
+                    <tr onclick="pilihLagu(9)">
+                        <td>9</td>
+                        <td>sial</td>
+                        <td>Chezile</td>
+                        <td>sial</td>
+                        <td>04:03</td>
+                    </tr>
+                    <tr onclick="pilihLagu(10)">
+                        <td>10</td>
+                        <td>tampar</td>
+                        <td>juicy luicy</td>
+                        <td>tampar</td>
+                        <td>03:22</td>
+                    </tr>
+                </tbody>
+            </table><br>
+        </div>
+        <div class="lirik">
+            <div class="bks-lirik" id="lirik">
+                <h1>Lirik lagu ada disini!</h1>
+            </div>
+        </div>
+    </div>
+    <script>const audioPlayer = document.getElementById('audioPlayer');
+const lirik = document.getElementById('lirik');
+const btnRepeat = document.getElementById('repeat');
+let isRepeat = false;
+let nowNumber = document.getElementById('NoLagu');
+
+const lagu = [
+    {},
+    {  
+    src: "lagu/anugrah terindah.mp4" ,num:1, lirik: `Hu-uh-uh
+Sempat ku berfikir
+Bahwa diriku takkan mungkin mendapatkanmu, hm
+Karena telah kusadari
+Ternyata diriku tak layak 'tuk di sisimu
+Seketika ku merenung dan katakan pada diri
+Jangan mundur bila kau tahu caranya untuk maju
+Kuberanikan diri 'tuk ungkapkan isi di hati
+Dengarkan lagu ini, kunyanyikan hanya untukmu, ho-oh
+Ku ingin kau jadi milikku
+Temani diriku seumur hidupku
+Dan ku berjanji tak akan sakiti
+Kau yang kucinta sepenuh hati
+Biarkan semua manusia jadi saksi nyata
+Bahwa memilikimu adalah
+Anugerah terindah untuk diriku
+Jangan abaikan niatku (jangan remehkan niatku)
+Jangan remehkan perasaanku ini
+Mungkin ku bukanlah yang terbaik
+Tapi 'kan kulakukan yang terbaik 'tuk bahagiakanmu, ho-oh
+Ku ingin kau jadi milikku
+Temani diriku seumur hidupku
+Dan ku berjanji tak akan sakiti, ho-oh
+Sakiti, ho-oh-oh-oh
+Ku ingin kau jadi milikku
+Temani diriku seumur hidupku
+Dan ku berjanji tak akan sakiti
+Kau yang kucinta sepenuh hati
+Biarkan semua manusia jadi saksi nyata
+Bahwa memilikimu adalah
+Anugerah terindah untuk diriku
+selamanya, oh-oh
+(Dan ku berjanji) tak akan sakiti
+Kau yang kucinta sepenuh hati
+Biarkan semua manusia jadi saksi nyata
+Bahwa memilikimu adalah
+Anugerah terindah untuk diriku
+Hm-mm
+Untuk diriku
+`,
+             
+    },
+    {
+        src: "lagu/belum siap.mp3",num:2, lirik: `Sewindu sudah
+Ku tak mendengar suaramu
+Ku tak lagi lihat senyumanmu
+Yang selalu menghiasi hariku
+Sewindu sudah
+Kau tak berada di sisiku
+Kau menghilang dari pandanganku
+Tak tahu kini kau di mana
+Ternyata belum siap aku
+Kehilangan dirimu
+Belum sanggup untuk jauh darimu
+Yang masih selalu ada dalam hatiku
+Sewindu sudah
+Kau tak berada di sisiku
+Kau menghilang dari pandanganku, oh-oh
+Tak tahu kini kau di mana, ho-oh (ternyata belum siap)
+Ternyata belum siap aku
+Kehilangan dirimu
+Belum sanggup untuk jauh darimu
+Yang masih selalu ada dalam hatiku (Tuhan, tolong)
+Tuhan, tolong mampukan aku
+'Tuk lupakan dirinya
+Semua cerita tentangnya yang membuatku
+Selalu teringat akan cinta yang dulu hidupkanku
+Ho-ho
+(Sewindu sudah)
+Hu-uh
+Ho-oh
+Ternyata belum siap diriku
+Kehilangan dirimu
+Belum sanggup 'tuk jauh darimu
+Yang masih selalu ada dalam hatiku
+Tuhan, tolong mampukan aku
+'Tuk lupakan dirinya
+Semua cerita tentang dirinya yang membuatku
+Selalu teringat akan cinta yang dulu
+Selalu teringat akan cinta yang dulu hidupkanku
+Hm-hm
+
+ `,
+    },
+
+    {
+        src: "lagu/blue.mp3",num:3, lirik: `Your morning eyes, I could stare like watching stars
+I could walk you by, and I'll tell without a thought
+You'd be mine, would you mind if I took your hand tonight?
+Know you're all that I want this life
+I'll imagine we fell in love
+I'll nap under moonlight skies with you
+I think I'll picture us, you with the waves
+The ocean's colors on your face
+I'll leave my heart with your air
+So let me fly with you
+Will you be forever with me?
+My love will always stay by you
+I'll keep it safe, so don't you worry a thing
+I'll tell you I love you more
+It's stuck with you forever, so promise you won't let it go
+I'll trust the universe will always bring me to you
+I'll imagine we fell in love
+I'll nap under moonlight skies with you
+I think I'll picture us, you with the waves
+The ocean's colors on your face
+I'll leave my heart with your air
+So let me fly with you
+Will you be forever with me?
+        `,
+    },
+    {
+        src: "lagu/bukti.mp3",num:4, lirik: `Memenangkan hatiku
+Bukanlah satu hal yang mudah
+Kau berhasil membuat
+Ku tak bisa hidup tanpamu
+
+Menjaga cinta itu
+Bukanlah satu hal yang mudah
+Namun sedetik pun tak pernah kau
+Berpaling dariku
+
+Beruntungnya aku
+Dimiliki kamu
+Kamu adalah bukti
+Dari cantiknya paras dan hati
+Kau jadi harmoni saat ku bernyanyi
+Tentang terang dan gelapnya hidup ini
+
+Kaulah bentuk terindah
+Dari baiknya Tuhan padaku
+Waktu tak mengusaikan cantikmu
+Kau wanita terhebat bagiku
+Tolong kamu camkan itu
+
+Meruntuhkan egoku
+Bukanlah satu hal yang mudah
+Dengan kasih lembut kau pecahkan
+Kerasnya hatiku
+
+Beruntungnya aku
+Dimiliki kamu (ku ingin engkau tahu)
+
+Kamu adalah bukti
+Dari cantiknya paras dan hati
+Kau jadi harmoni saat ku bernyanyi
+Tentang terang dan gelapnya hidup ini
+
+Kaulah bentuk terindah (kaulah bentuk terindah)
+Dari baiknya Tuhan padaku
+Waktu tak mengusaikan cantikmu (mengusaikan cantikmu)
+Kau wanita terhebat bagiku
+Tolong kamu camkan itu
+
+Semua yang jadi bukti tersimpan di dalam palung hati
+Semua yang jadi bukti tersimpan di dalam palung hati
+
+Kamu adalah bukti
+Dari cantiknya paras dan hati
+Kau jadi harmoni saat ku bernyanyi
+Tentang terang dan gelapnya hidup ini
+
+Kaulah bentuk terindah (kaulah bentuk terindah)
+Dari baiknya Tuhan padaku
+Waktu tak mengusaikan cantikmu (mengusaikan cantikmu)
+Kau wanita terhebat bagiku
+Tolong kamu camkan itu
+
+Tolong kamu camkan itu
+`
+    },
+    {
+        src: "lagu/lantas.mp3",num:5, lirik: `Lima hari sudah kurindu
+Tak bisa ku menghubungimu
+Kau sedang dengan dirinya
+Sedang kita rahasia
+Kapankah kau ada waktu
+Sembunyi untuk bertemu
+Baru kau sapa kutersipu
+Kau puji lupa amarahku
+Karena kau paling tahu
+Cara lemahkan hatiku
+Walau tak ada yang pasti
+Yang kau beri hanya mimpi
+Lantas mengapa ku masih menaruh hati
+Padahal kutahu kau t'lah terikat janji
+Keliru ataukah bukan tak tahu
+Lupakanmu tapi aku tak mau
+Oh wo
+Baru kau sapa kutersipu (tersipu)
+Kau puji lupa amarahku
+Karena kau paling tahu (paling tahu)
+Cara lemahkan hatiku (hatiku)
+Walau tak ada yang pasti
+Yang kau beri hanya mimpi
+Lantas mengapa ku masih menaruh hati
+Padahal kutahu kau t'lah terikat janji
+Keliru ataukah bukan tak tahu
+Lupakanmu tapi aku tak mau
+Pantaskah aku menyimpan rasa cemburu
+Padahal bukan aku yang memilikimu
+Sanggup sampai kapankah ku tak tahu
+Akankah akal sehat menyadarkanku
+Oh wo
+Uh
+Lantas mengapa ku masih menaruh hati
+Lantas mengapa ku masih menaruh hati
+Padahal kutahu kau t'lah terikat janji
+Keliru ataukah bukan tak tahu
+Lupakanmu tapi aku tak mau (pantaskah ku)
+Pantaskah aku (ku menyimpan)
+Untuk menyimpan (rasa cemburu)
+Karna bukan aku yang milikimu
+Sanggup sampai kapankah ku tak tahu
+Akankah akal sehat menyadarkanku
+`
+    },
+    {
+        src: "lagu/mejikuhibiniu.mp3",num:6, lirik: `Mejikuhibiniu ku lihat kamu
+Hidup penuh warna warni saat ku bersamamu
+Satu untuk semua dan semua untuk satu
+Kenapa ada dia di antara kau dan aku
+Di antara kau dan a
+Di antara kau dan a
+Di antara kau dan aku
+Di antara kau dan a
+Di antara kau dan a
+Cuma kamu tiada yang lain
+Kubilang aku gak main main
+Apa yang kau mau kuturutin
+Sekarang kamu sama yang lain
+Awalnya ku cuma cubain tapi ku ketagihan
+Ku bilang amen sampai ke pelaminan
+Tak akan bisa main
+Semua mantan bajingan
+Ulang lagi kucari yang lain
+Tak sepantasnya
+Bilang cinta kalo nggak bisa tahan
+Putar fakta kau bilang aku yang salah
+Yang tau semuanya ya cuma Tuhan
+Apa masih kurang
+Sungguh keterlaluan
+Kukira takkan terulang
+Saat ku nggak karuan
+Ku tau kamu bersulang
+Memang skarang semuanya telah hancur melebur
+Tapi seenggaknya aku nggak pernah palsu
+Kayak kamu kayak kamu kayak kamu
+Cuma kamu cuma kamu cuma kamu
+T'lah percuma ada dia di hatimu
+Tapi untukku
+Cuma kamu tiada yang lain
+Kubilang aku gak main main
+Apa yang kau mau kuturutin
+Sekarang kamu sama yang lain
+Awalnya ku cuma cubain
+Tapi ku ketagihan
+Ku bilang amen sampai ke pelaminan
+Tak akan bisa main
+Semua mantan bajingan
+Ulang lagi kucari yang lain
+Kucari yang lain
+Kucari yang lain
+Kucari yang lain
+Kucari yang lain
+Kucari yang lain
+Kucari yang lain`},
+
+{        src: "lagu/penjaga.mp3",num:7, lirik: `Tak sadar ku temukan
+Temukan wanita rupawan yang sadarkan
+Dia seorang tiada lain tiada bukan
+Hanya dia
+Dia buatku nyaman
+Dalam hangat pelukan
+Dia perasa yang mengerti yang kurasa
+Hanya dia
+Kan ku arungi tujuh laut samudra
+Kan ku daki pegunungan himalaya
+Apapun kan ku lakukan tuk dirimu sayang
+Oh penjaga hati
+Kau dan aku sempurna
+Semoga ada cara tuk terus bersama
+Selalu ku tunggu
+Tak mau berlalu
+Kau dan aku
+Kan ku arungi tujuh laut samudra
+Kan ku daki pegunungan himalaya
+Apapun kan ku lakukan tuk dirimu sayang
+Oh penjaga hatiku
+Oh oh
+Kan ku arungi tujuh laut samudra
+Kan ku daki pegunungan himalaya
+Apapun kan ku lakukan tuk dirimu sayang
+Oh penjaga hatiku oh
+Karna bersamamu semua terasa indah
+Gundah gulana hatiku pun hancur sirna
+Janji ku tak kan ku lepas wahai kau bidadariku dari surga
+Tuk selamanya
+Tuk selamanya
+Tuk selamanya`
+
+},
+{src: "lagu/pura pura lupa.mp3",num:8, lirik: `Pernah aku jatuh hati
+Padamu sepenuh hati
+Hidup pun akan kuberi
+Apapun kan ku lakui
+Tapi tak pernah ku bermimpi
+Kau tinggalkan aku pergi
+Tanpa tahu rasa ini
+Ingin rasa ku membenci
+Tiba tiba kamu datang
+Saat kau telah dengan dia
+Semakin hancur hatiku
+Jangan datang lagi cinta
+Bagaimana aku bisa lupa
+Padahal kau tahu keadaannya
+Kau bukanlah untukku
+Jangan lagi rindu cinta
+Ku tak mau ada yang terluka
+Bahagiakan dia aku tak apa
+Biar aku yang pura pura lupa
+Oh oh
+Tiba tiba kamu datang
+Saat kau telah dengan dia
+Semakin hancur hatiku
+Jangan datang lagi cinta
+Bagaimana aku bisa lupa
+Padahal kau tahu keadaannya
+Kau bukanlah untukku
+Jangan lagi rindu cinta
+Ku tak mau ada yang terluka
+Bahagiakan dia aku tak apa
+Biar aku yang pura pura lupa
+Jangan datang lagi cinta
+Bagaimana aku bisa lupa
+Padahal kau tahu keadaannya
+Kau bukanlah untukku (oh)
+Jangan lagi rindu cinta
+Ku tak mau ada yang terluka
+Bahagiakan dia aku tak apa (bahagiakan dia)
+Biar aku yang pura pura lupa
+Oh
+Bahagiakan dia aku tak apa
+Biar aku yang pura pura lupa`},
+
+{        src: "lagu/sial.mp3",num:9, lirik: `Sampai saat ini tak terfikir olehku
+Aku pernah beri rasa pada orang sepertimu
+Seandainya sejak awal tak kuyakinkan diriku
+Tutur kata yang sempurna, tak sebaik yang kukira
+Andai ku tahu semua akan sia-sia
+Takkan kuterima cinta sesaatmu
+Bagaimana dengan aku terlanjur mencintaimu?
+Yang datang beri harapan, lalu pergi dan menghilang
+Tak terfikirkan olehmu, hatiku hancur karenamu
+Tanpa sedikit alasan, pergi tanpa berpamitan
+Takkan kuterima cinta sesaatmu
+Seandainya sejak awal tak kuyakinkan diriku
+Tutur kata yang sempurna, tak sebaik yang kukira
+Andai ku tahu semua akan sia-sia
+Takkan kuterima cinta sesaatmu
+Bagaimana dengan aku terlanjur mencintaimu?
+Yang datang beri harapan, lalu pergi dan menghilang
+Tak terfikirkan olehmu, hatiku hancur karenamu
+Tanpa sedikit alasan, pergi tanpa berpamitan
+Takkan kuterima cinta sesaatmu
+Sial, sialnya ku bertemu dengan cinta semu
+Tertipu tutur dan caramu seolah cintaiku
+Puas kaucurangi aku?
+Bagaimana dengan aku terlanjur mencintaimu?
+Yang datang beri harapan, lalu pergi dan menghilang
+Tak terfikirkan olehmu, hatiku hancur karenamu
+Tanpa sedikit alasan, pergi tanpa berpamitan
+Takkan kuterima cinta sesaatmu`},
+
+{        src: "lagu/tampar.mp3",num:10, lirik: `Entah sudah selasa yang ke berapa
+Masih saja kau ada lekat di kepala
+Hari ini janji esok mesti lupa
+Tetapi hati tak tepati
+Tampar aku di pipi
+Biar sadar dan ku mengerti
+Hujan samarkan derasnya
+Tutup air mata
+Temani kecewaku yang telah lama
+Berdosa kah ku berdoa
+Minta kau terluka
+Dan tinggalkan dirinya
+Hari ini janji esok mesti lupa
+Tetapi hati tak tepati
+Tampar aku di pipi
+Biar sadar dan ku mengerti
+Hujan samarkan derasnya
+Tutup air mata
+Temani kecewaku yang telah lama
+Berdosa kah ku berdoa
+Minta kau terluka
+Dan tinggalkan dirinya
+Ho
+Bukan ku tak berupaya
+Berusaha
+Hujan samarkan derasnya
+Tutup air mata
+Temani kecewaku yang telah lama
+Berdosa kah ku berdoa
+Minta kau terluka
+Dan tinggalkan dirinya
+Hujan samarkan derasnya
+Tutup air mata
+Tiga tahun tak terasa
+Masih kau yang ada
+Bodoh yang sebenarnya
+Tampar aku di pipi
+Sadarkan kau aku takkan terjadi
+`}
+
+];
+
+let laguIndex = 0;
+
+
+
+function loadSong(index) {
+    if (index < 0 || index >= lagu.length) return;
+    laguIndex = index;
+    audioPlayer.pause();
+    audioPlayer.src = lagu[index].src;
+    audioPlayer.load();
+    audioPlayer.play();
+    lirik.innerText = lagu[index].lirik;
+
+}
+
+function pauseSong() {
+    if (audioPlayer.paused) {
+        audioPlayer.play();
+    } else {
+        audioPlayer.pause();
+    }
+}
+
+function stopSong() {
+    audioPlayer.pause();
+    audioPlayer.currentTime = 0;
+}
+
+function nextSong() {
+    laguIndex = (laguIndex + 1) % lagu.length;
+    loadSong(laguIndex);
+}
+
+function prevSong() {
+    laguIndex = (laguIndex - 1 + lagu.length) % lagu.length;
+    loadSong(laguIndex);
+}
+
+function pilihLagu(index) {
+    loadSong(index);
+}
+
+function repeatSong() {
+    isRepeat = !isRepeat;
+    btnRepeat.innerText = isRepeat ? 'Repeat: On' : 'Repeat: Off';
+}
+
+audioPlayer.addEventListener('ended', function () {
+    if (isRepeat) {
+        audioPlayer.currentTime = 0;
+        audioPlayer.play();
+    } else {
+        nextSong();
+    }
+});
+</script>
+</body>
+</html>
