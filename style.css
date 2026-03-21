@@ -2,6 +2,10 @@
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     padding: 0;
     margin: 0;
+    text-decoration: none;
+}
+html{
+    scroll-behavior: smooth;
 }
 .utama{
     width: 100%;
@@ -74,6 +78,7 @@ img{
     width: 100%;
     height: 60vh;
     border-radius: 20px;
+    animation: border-glow1 3s infinite;
 }
 .kotak2{
     width: 100%;
@@ -155,6 +160,7 @@ img{
     display: flex;
     justify-content: center;
     align-items: center;
+    border-radius: 10px;
 }
 .kotak3kiri{
     width: 45%;
@@ -279,6 +285,7 @@ img{
     width: 100%;
     height: 23vh;
     font-size: 25px;
+    margin-left: 20px;
 }
 .plihktk5{
     width: 100%;
@@ -286,6 +293,7 @@ img{
     display: flex;
     align-items: center;
     gap: 5%;
+    margin-left: 25px;
 }
 .plihktk5 h5{
     cursor: pointer;
@@ -313,10 +321,14 @@ img{
     height: 25vh;
     background-color: rgb(231, 231, 231);
     border-radius: 20px;
+    animation: border-glow1 3s infinite;
 }
 .bawah5{
     width: 100%;
     height: 10vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 .bawah5 a{
     font-size: 25px;
@@ -393,6 +405,7 @@ img{
     display: flex;
     justify-content: center;
     align-items: center;
+    border-radius: 10px;
 }
 .bkskr6{
     width: 90%;
@@ -402,6 +415,7 @@ img{
     display: flex;
     justify-content: center;
     align-items: center;
+    border-radius: 10px;
 }
 .knn{
     width: 35%;
@@ -441,6 +455,8 @@ img{
     width: 80%;
     height: 60vh;
     background-color: blueviolet;
+    border-radius: 20px;
+    animation: border-glow 3s infinite;
 }
 .atsungu{
     width: 100%;
@@ -455,6 +471,9 @@ img{
     justify-content: center;
     align-items: center;
     gap: 2%;
+}
+.bwhungu input, .bwhungu button{
+    border-radius: 10px;
 }
 .bwhungu input{
     width: 30%;
@@ -516,11 +535,28 @@ img{
     text-align: center;
 }
 .tengahbwh img{
-    width: 4%;
+    width: 6%;
     height: 110%;
     margin-right: 10px;
+    margin-top: 20px;
+    animation: none;
 }
-
+@keyframes border-glow{
+    0%, 100% {
+        box-shadow: 0px 0px 20px 20px purple;
+    }
+    50% {
+        box-shadow: 0px 0px 10px 10px blueviolet;
+    }
+}
+@keyframes border-glow1{
+    0%, 100% {
+        box-shadow: 0px 0px 8px 8px black;
+    }
+    50% {
+        box-shadow: 0px 0px 5px 5px gray;
+    }
+}
 /* Web Responsive ada di bantu AI sedikit */
 @media(max-width: 667px){
     .navbar{
@@ -566,9 +602,12 @@ img{
         gap: 20px;
         margin-right: 55px;
         height: auto;
+        display: grid;
+        grid-template-columns: auto(1fr,auto);
     }
     .design{
         width: 40%;
+        margin-left: 20px;
     }
     .ktk4bwh{
         flex-direction: column;
@@ -587,7 +626,7 @@ img{
         gap: 20px;
     }
     .kotak6{
-        margin-top: 600px;
+        margin-top: 4300px;
     }
     .kanan66{
         width: 150%;
@@ -615,5 +654,37 @@ img{
     }
     .navbardalem{
         display: none;
+    }
+    .tengahbwh img{
+        width: 20%;
+    }
+    .bawah5{
+        width: 250%;
+        display: flex;
+        justify-content: center;
+        align-items: start;
+    }
+    .bawah5 a{
+        font-size: 25px;
+    }
+    .atas5{
+        width: 130%;
+    }
+    .bwh8 p{
+        margin-top: 30px;
+        text-align: center;
+    }
+    .atas5{
+        width: 250%;
+    }
+    .jdulktk5{
+        margin-left: -5px;
+    }
+    .plihktk5{
+        margin-left: -5px;
+        margin-top: 15px;
+    }
+    .atas5{
+        margin-top: 15px;
     }
 }
